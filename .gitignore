@@ -1,0 +1,10 @@
+node_modules/
+ios/Pods/
+android/.cxx/
+android/app/build/
+*.log
+.env
+coverage/
+build/
+.DS_Store
+Thumbs.db

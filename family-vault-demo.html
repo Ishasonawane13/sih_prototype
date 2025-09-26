@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare App - STEP 2: Family Vault System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #4A90E2;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-right: 15px;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .highlight {
+            border: 2px solid #27ae60;
+            background: #f0fff4;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .step-badge {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .step-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .step-subtitle {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .success-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .family-vault {
+            background: white;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .vault-header {
+            background: #4A90E2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .vault-content {
+            padding: 15px;
+        }
+
+        .member-card {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .main-user {
+            border: 2px solid #4A90E2;
+            background: #f0f7ff;
+        }
+
+        .member-icons {
+            margin-right: 12px;
+            text-align: center;
+        }
+
+        .member-icons .gender {
+            font-size: 24px;
+        }
+
+        .member-icons .relation {
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 2px;
+            font-size: 14px;
+        }
+
+        .member-relation {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .qr-btn {
+            background: #27ae60;
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            text-align: center;
+            min-width: 35px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: #4A90E2;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #4A90E2;
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .demo-note {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            color: #004085;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Main Home Screen -->
+        <div id="homeScreen">
+            <div class="header">
+                <div class="header-icon">🏥</div>
+                <div class="header-title">स्वास्थ्य सहायक</div>
+                <div class="header-subtitle">Healthcare Assistant</div>
+            </div>
+
+            <div class="content">
+                <div class="demo-note">
+                    <strong>📱 STEP 2: Family Vault System Demo</strong><br>
+                    Interactive preview of the healthcare app
+                </div>
+
+                <div class="section-title">🌟 मुख्य सुविधाएं / Main Features</div>
+
+                <div class="feature" onclick="showAlert('Voice AI Doctor')">
+                    <div class="feature-icon">🗣️</div>
+                    <div class="feature-text">
+                        <div class="feature-title">आवाज़ चिकित्सक / Voice AI Doctor</div>
+                        <div class="feature-desc">Speak your symptoms in Hindi/English</div>
+                    </div>
+                </div>
+
+                <div class="feature" onclick="showAlert('QR Medical Records')">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">
+                        <div class="feature-title">QR मेडिकल रिकॉर्ड / QR Medical Records</div>
+                        <div class="feature-desc">Instant access to health history</div>
+                    </div>
+                </div>
+
+                <div class="feature" onclick="showAlert('Visual Prescriptions')">
+                    <div class="feature-icon">💊</div>
+                    <div class="feature-text">
+                        <div class="feature-title">चित्रित दवाएं / Visual Prescriptions</div>
+                        <div class="feature-desc">Picture-based medicine guidance</div>
+                    </div>
+                </div>
+
+                <div class="feature highlight" onclick="showFamilyVault()">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <div class="feature-text">
+                        <div class="feature-title">पारिवारिक स्वास्थ्य / Family Health Vault</div>
+                        <div class="feature-desc">✨ NEW! Manage entire family's health</div>
+                    </div>
+                    <div class="arrow">→</div>
+                </div>
+
+                <div class="step-badge">
+                    <div class="step-icon">🎉</div>
+                    <div class="step-title">STEP 2 COMPLETE!</div>
+                    <div class="step-subtitle">Family Vault System Ready</div>
+                    <div class="step-desc">
+                        ✅ Family member cards with icons<br>
+                        ✅ Add family member modal<br>
+                        ✅ Unique QR codes per member<br>
+                        ✅ Local storage persistence<br>
+                        ✅ Bilingual Hindi/English support
+                    </div>
+                </div>
+
+                <div class="success">
+                    <div class="success-icon">✅</div>
+                    <strong>सफलतापूर्वक कॉन्फ़िगर किया गया!</strong><br>
+                    <strong>Successfully Configured!</strong><br>
+                    <small>Healthcare app ready for migrants and low-literacy users with offline support.</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Vault Screen -->
+        <div id="familyVaultScreen" class="family-vault">
+            <div class="back-btn" onclick="showHomeScreen()">
+                <span style="font-size: 18px; margin-right: 8px;">←</span>
+                <span>वापस / Back</span>
+            </div>
+
+            <div class="vault-header">
+                <div style="font-size: 40px; margin-bottom: 8px;">👨‍👩‍👧‍👦</div>
+                <div style="font-size: 20px; font-weight: bold;">पारिवारिक स्वास्थ्य तिजोरी</div>
+                <div style="font-size: 14px; opacity: 0.9;">Family Health Vault</div>
+            </div>
+
+            <div class="vault-content">
+                <!-- Main User -->
+                <div class="member-card main-user">
+                    <div class="member-icons">
+                        <div class="gender">👨</div>
+                        <div class="relation">🏠</div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">मुख्य उपयोगकर्ता / Main User</div>
+                        <div class="member-relation">मुख्य उपयोगकर्ता / Main User</div>
+                    </div>
+                    <div class="qr-btn" onclick="showQR('Main User')">
+                        <div>📱</div>
+                        <div>QR</div>
+                    </div>
+                </div>
+
+                <!-- Sample Family Members -->
+                <div class="member-card">
+                    <div class="member-icons">
+                        <div class="gender">👩</div>
+                        <div class="relation">💑</div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">प्रिया / Priya</div>
+                        <div class="member-relation">पत्नी / Wife</div>
+                    </div>
+                    <div class="qr-btn" onclick="showQR('Priya')">
+                        <div>📱</div>
+                        <div>QR</div>
+                    </div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-icons">
+                        <div class="gender">👦</div>
+                        <div class="relation">👦</div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">राहुल / Rahul</div>
+                        <div class="member-relation">बेटा / Son</div>
+                    </div>
+                    <div class="qr-btn" onclick="showQR('Rahul')">
+                        <div>📱</div>
+                        <div>QR</div>
+                    </div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-icons">
+                        <div class="gender">👧</div>
+                        <div class="relation">👧</div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">आरती / Aarti</div>
+                        <div class="member-relation">बेटी / Daughter</div>
+                    </div>
+                    <div class="qr-btn" onclick="showQR('Aarti')">
+                        <div>📱</div>
+                        <div>QR</div>
+                    </div>
+                </div>
+
+                <div class="add-btn" onclick="showAddMember()">
+                    <span style="font-size: 20px; margin-right: 8px;">➕</span>
+                    परिवार का सदस्य जोड़ें / Add Family Member
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showAlert(feature) {
+            alert(`🎉 ${feature} is now available for migrants and low-literacy users!\n\nFeatures include:\n• Icon-heavy interface\n• Bilingual support (Hindi/English)\n• Voice commands\n• Offline functionality`);
+        }
+
+        function showFamilyVault() {
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('familyVaultScreen').style.display = 'block';
+        }
+
+        function showHomeScreen() {
+            document.getElementById('homeScreen').style.display = 'block';
+            document.getElementById('familyVaultScreen').style.display = 'none';
+        }
+
+        function showQR(memberName) {
+            const qrData = `HEALTH_APP_USER:${memberName}:${Date.now()}`;
+            alert(`${memberName} का QR कोड / QR Code\n\nQR Data: ${qrData}\n\nयह QR कोड डॉक्टर को स्कैन करने के लिए दिखाएं\nShow this QR code to doctor for scanning\n\n✅ Unique code generated\n✅ Stored in local database\n✅ Works offline`);
+        }
+
+        function showAddMember() {
+            alert(`नया सदस्य जोड़ें / Add New Member\n\nForm includes:\n👤 Name input field\n⚧ Gender selection (Male/Female/Other)\n👪 Relation dropdown:\n  • पति/पत्नी / Spouse 💑\n  • बेटा / Son 👦\n  • बेटी / Daughter 👧\n  • पिता / Father 👨\n  • माता / Mother 👩\n  • भाई / Brother 👨‍🦱\n  • बहन / Sister 👩‍🦱\n  • अन्य / Other 👤\n\n✅ Auto-generates unique QR code\n✅ Saves to local storage\n✅ No login required`);
+        }
+
+        // Initialize to show home screen
+        showHomeScreen();
+    </script>
+</body>
+
+</html>

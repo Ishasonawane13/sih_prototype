@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STEP 3 - Family Vault QR System</title>
+    <style>
+        :root {
+            --blue: #4A90E2;
+            --green: #27ae60;
+            --amber: #ffc107;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, Arial, sans-serif;
+            background: var(--bg);
+            padding: 10px;
+        }
+
+        .phone {
+            max-width: 410px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 22px;
+            box-shadow: 0 6px 26px rgba(0, 0, 0, .12);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: var(--blue);
+            color: #fff;
+            text-align: center;
+            padding: 18px 16px 22px;
+        }
+
+        .header .icon {
+            font-size: 54px;
+            line-height: 1;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 6px 0 2px;
+        }
+
+        h2 {
+            font-size: 13px;
+            margin: 0;
+            opacity: .9;
+            font-weight: 400;
+            letter-spacing: .5px;
+        }
+
+        .pad {
+            padding: 16px 18px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 10px 0 18px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 14px 14px;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+            cursor: pointer;
+            transition: .25s;
+            position: relative;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .14);
+        }
+
+        .feature.highlight {
+            border: 2px solid var(--green);
+            background: #f0fff4;
+        }
+
+        .feature .ficon {
+            font-size: 34px;
+            margin-right: 14px;
+        }
+
+        .feature .ftitle {
+            font-weight: 700;
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .feature .fdesc {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.2;
+        }
+
+        .arrow {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--green);
+            margin-left: 6px;
+        }
+
+        .badge {
+            background: #fff3cd;
+            border: 2px solid var(--amber);
+            padding: 15px 14px;
+            border-radius: 18px;
+            margin: 4px 0 18px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.55;
+            color: #856404;
+        }
+
+        .badge big {
+            display: block;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #155724;
+        }
+
+        .success big {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* Family Vault */
+        .topbar {
+            display: flex;
+            align-items: center;
+            background: var(--blue);
+            color: #fff;
+            padding: 12px 14px;
+        }
+
+        .back {
+            font-size: 26px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .vault-title-wrap {
+            text-align: center;
+            flex: 1;
+        }
+
+        .vault-title-wrap h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .vault-title-wrap h4 {
+            margin: 2px 0 0;
+            font-size: 12px;
+            font-weight: 400;
+            opacity: .9;
+        }
+
+        .member-list {
+            padding: 16px 16px 120px;
+        }
+
+        .mcard {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border-radius: 16px;
+            padding: 14px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+            position: relative;
+        }
+
+        .mcard.main {
+            border: 2px solid var(--blue);
+            background: #f0f7ff;
+        }
+
+        .m-ic {
+            text-align: center;
+            margin-right: 14px;
+        }
+
+        .m-ic .g {
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        .m-ic .r {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .m-info {
+            flex: 1;
+        }
+
+        .m-name {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0 0 4px;
+            color: #2c3e50;
+        }
+
+        .m-rel {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .btns-row {
+            display: flex;
+        }
+
+        .mini-btn {
+            background: var(--green);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 10px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            cursor: pointer;
+            min-width: 46px;
+        }
+
+        .mini-btn span {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .mini-btn.info {
+            background: #8e44ad;
+            margin-left: 8px;
+        }
+
+        .add-btn {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--blue);
+            color: #fff;
+            font-weight: 700;
+            padding: 15px 18px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .25);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .add-btn i {
+            font-style: normal;
+            font-size: 22px;
+            margin-right: 10px;
+        }
+
+        .scan-entry {
+            position: fixed;
+            bottom: 22px;
+            right: 18px;
+            background: #27ae60;
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 16px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+        }
+
+        /* Modal / Overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            display: none;
+            z-index: 20;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 20px;
+            padding: 22px 22px 26px;
+            width: 100%;
+            max-width: 380px;
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        .modal h3 {
+            margin: 0 0 18px;
+            font-size: 18px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d0d7dd;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #f8f9fa;
+            margin-bottom: 16px;
+        }
+
+        .rels {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .rel-btn {
+            background: #f1f3f5;
+            padding: 10px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            border: 1px solid #dde2e6;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rel-btn.active {
+            background: var(--blue);
+            color: #fff;
+            border-color: var(--blue);
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            background: var(--green);
+            color: #fff;
+            padding: 14px 0;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn.cancel {
+            background: #e74c3c;
+        }
+
+        /* QR Fullscreen */
+        .qr-full {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 30;
+            display: none;
+            flex-direction: column;
+        }
+
+        .qr-head {
+            display: flex;
+            align-items: center;
+            background: var(--blue);
+            color: #fff;
+            padding: 12px 16px;
+        }
+
+        .qr-head .back {
+            margin-right: 12px;
+        }
+
+        .qr-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px 40px;
+        }
+
+        .qr-box {
+            background: #fff;
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: 0 6px 26px rgba(0, 0, 0, .18);
+        }
+
+        .qr-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 24px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .helper {
+            margin-top: 26px;
+            font-size: 13px;
+            color: #555;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .profile-link {
+            margin-top: 34px;
+            background: var(--green);
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Profile Screen */
+        .profile {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 32;
+            display: none;
+            flex-direction: column;
+        }
+
+        .profile-head {
+            display: flex;
+            align-items: center;
+            background: var(--blue);
+            color: #fff;
+            padding: 12px 16px;
+        }
+
+        .profile-body {
+            flex: 1;
+            overflow: auto;
+            padding: 24px 20px 60px;
+        }
+
+        .p-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: #2c3e50;
+        }
+
+        .p-meta {
+            font-size: 12px;
+            color: #555;
+            margin: 2px 0;
+        }
+
+        .hist-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 24px 0 10px;
+        }
+
+        .empty {
+            background: #f8f9fa;
+            border: 1px solid #e0e6ea;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 12px;
+            color: #667;
+        }
+
+        /* Scanner Mock */
+        .scanner {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 40;
+            display: none;
+            flex-direction: column;
+        }
+
+        .scan-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .scan-icon {
+            font-size: 110px;
+        }
+
+        .scan-btn {
+            background: var(--green);
+            color: #fff;
+            padding: 14px 20px;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            margin-top: 34px;
+        }
+
+        .small-note {
+            font-size: 11px;
+            color: #666;
+            margin-top: 18px;
+            line-height: 1.4;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="phone" id="homeScreen">
+        <div class="header">
+            <div class="icon">🏥</div>
+            <h1>स्वास्थ्य सहायक</h1>
+            <h2>Healthcare Assistant</h2>
+        </div>
+        <div class="pad">
+            <div class="section-title">🌟 मुख्य सुविधाएं / Main Features</div>
+            <div class="feature" onclick="alertFeature('Voice AI Doctor')">
+                <div class="ficon">🗣️</div>
+                <div>
+                    <div class="ftitle">आवाज़ चिकित्सक / Voice AI Doctor</div>
+                    <div class="fdesc">Speak your symptoms in Hindi/English</div>
+                </div>
+            </div>
+            <div class="feature" onclick="alertFeature('QR Medical Records')">
+                <div class="ficon">📱</div>
+                <div>
+                    <div class="ftitle">QR मेडिकल रिकॉर्ड / QR Medical Records</div>
+                    <div class="fdesc">Instant access to health history</div>
+                </div>
+            </div>
+            <div class="feature" onclick="alertFeature('Visual Prescriptions')">
+                <div class="ficon">💊</div>
+                <div>
+                    <div class="ftitle">चित्रित दवाएं / Visual Prescriptions</div>
+                    <div class="fdesc">Picture-based medicine guidance</div>
+                </div>
+            </div>
+            <div class="feature highlight" onclick="openFamilyVault()">
+                <div class="ficon">👨‍👩‍👧‍👦</div>
+                <div>
+                    <div class="ftitle">पारिवारिक स्वास्थ्य / Family Health Vault</div>
+                    <div class="fdesc">✨ Manage family's health (QR Linked)</div>
+                </div>
+                <div class="arrow">→</div>
+            </div>
+            <div class="feature" onclick="openScanner()">
+                <div class="ficon">🔍</div>
+                <div>
+                    <div class="ftitle">QR स्कैन / Scan QR</div>
+                    <div class="fdesc">Open health profile via QR</div>
+                </div>
+            </div>
+            <div class="badge">
+                <big>🎉</big>
+                <strong>STEP 3 IN PROGRESS</strong><br>
+                QR generation, profile JSON linkage, mock scanner added.
+            </div>
+            <div class="success">
+                <big>✅</big>
+                <strong>Configured!</strong><br>
+                Family vault + QR system demo works offline (browser localStorage).
+            </div>
+        </div>
+    </div>
+
+    <!-- Family Vault Screen -->
+    <div class="phone" id="vaultScreen" style="display:none;">
+        <div class="topbar">
+            <div class="back" onclick="goHome()">←</div>
+            <div class="vault-title-wrap">
+                <h3>पारिवारिक स्वास्थ्य तिजोरी</h3>
+                <h4>Family Health Vault</h4>
+            </div>
+        </div>
+        <div class="member-list" id="memberList"></div>
+        <div class="add-btn" onclick="openAddMember()"><i>➕</i>परिवार का सदस्य जोड़ें</div>
+        <div class="scan-entry" onclick="openScanner()">🔍</div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div class="overlay" id="addModal">
+        <div class="modal">
+            <h3>नया सदस्य जोड़ें / Add Member</h3>
+            <label>👤 नाम / Name *</label>
+            <input id="memberName" placeholder="Name" />
+            <label>⚧ लिंग / Gender *</label>
+            <select id="memberGender">
+                <option value="male">Male / पुरुष</option>
+                <option value="female">Female / महिला</option>
+                <option value="other">Other / अन्य</option>
+            </select>
+            <label>👪 रिश्ता / Relation *</label>
+            <div class="rels" id="relationButtons"></div>
+            <div class="actions">
+                <button class="btn cancel" onclick="closeAddMember()">रद्द / Cancel</button>
+                <button class="btn" onclick="saveMember()">सेव / Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Fullscreen -->
+    <div class="qr-full" id="qrFull">
+        <div class="qr-head">
+            <div class="back" onclick="closeQR()">←</div>
+            <div style="font-weight:700; font-size:16px;">QR कोड / QR Code</div>
+        </div>
+        <div class="qr-content">
+            <h3 class="qr-name" id="qrMemberName"></h3>
+            <div class="qr-box">
+                <div id="qrCanvas"></div>
+            </div>
+            <div class="helper">यह कोड डॉक्टर को दिखाएं<br>Show this code to the doctor</div>
+            <div class="profile-link" onclick="openProfileFromQR()">👤 Open Health Profile</div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div class="profile" id="profileScreen">
+        <div class="profile-head">
+            <div class="back" onclick="closeProfile()">←</div>
+            <div style="font-weight:700; font-size:16px;">स्वास्थ्य प्रोफ़ाइल / Health Profile</div>
+        </div>
+        <div class="profile-body" id="profileBody"></div>
+    </div>
+
+    <!-- Scanner Mock -->
+    <div class="scanner" id="scannerScreen">
+        <div class="qr-head">
+            <div class="back" onclick="closeScanner()">←</div>
+            <div style="font-weight:700; font-size:16px;">QR स्कैन / Scan</div>
+        </div>
+        <div class="scan-body">
+            <div class="scan-icon">📷</div>
+            <div style="font-size:15px; font-weight:600; color:#2c3e50; margin-bottom:10px;">Point camera at QR code
+            </div>
+            <div class="small-note">(Demo uses a mock scan – would use device camera in production)</div>
+            <div class="scan-btn" onclick="mockScan()">🔍 Mock Scan</div>
+        </div>
+    </div>
+
+    <script>
+        /******************** Data & Storage ********************/
+        const RELATIONS = [
+            { key: 'spouse', label: 'Spouse / पति/पत्नी', icon: '💑' },
+            { key: 'son', label: 'Son / बेटा', icon: '👦' },
+            { key: 'daughter', label: 'Daughter / बेटी', icon: '👧' },
+            { key: 'father', label: 'Father / पिता', icon: '👨' },
+            { key: 'mother', label: 'Mother / माता', icon: '👩' },
+            { key: 'brother', label: 'Brother / भाई', icon: '👨‍🦱' },
+            { key: 'sister', label: 'Sister / बहन', icon: '👩‍🦱' },
+            { key: 'other', label: 'Other / अन्य', icon: '👤' },
+        ];
+
+        const STORAGE_KEY_MEMBERS = 'fv_members_v1';
+        const PROFILE_PREFIX = 'fv_profile_';
+        let members = []; // runtime cache
+        let selectedRelation = '';
+        let currentQRMember = null;
+        let currentProfileMember = null;
+
+        function uuid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+        function generateQRPayload(member) { return `HEALTH_APP_USER:${member.id}`; }
+
+        function loadMembers() {
+            const raw = localStorage.getItem(STORAGE_KEY_MEMBERS);
+            if (raw) { members = JSON.parse(raw); }
+            else {
+                const main = { id: uuid(), name: 'मुख्य उपयोगकर्ता / Main User', gender: 'male', relation: 'self', isMain: true, qr: generateQRPayload({ id: 'main' }) };
+                members = [main];
+                saveMembers();
+            }
+        }
+        function saveMembers() { localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(members)); }
+
+        function ensureProfile(member) {
+            const key = PROFILE_PREFIX + member.id;
+            if (!localStorage.getItem(key)) {
+                const profile = { memberId: member.id, name: member.name, history: [] };
+                localStorage.setItem(key, JSON.stringify(profile));
+            }
+        }
+        function loadProfile(member) { ensureProfile(member); return JSON.parse(localStorage.getItem(PROFILE_PREFIX + member.id)); }
+
+        /******************** UI Navigation ********************/
+        function openFamilyVault() { hideAllPhones(); document.getElementById('vaultScreen').style.display = 'block'; renderMembers(); }
+        function goHome() { hideAllPhones(); document.getElementById('homeScreen').style.display = 'block'; }
+        function hideAllPhones() { ['homeScreen', 'vaultScreen'].forEach(id => document.getElementById(id).style.display = 'none'); }
+
+        /******************** Member Rendering ********************/
+        function renderMembers() {
+            const list = document.getElementById('memberList');
+            list.innerHTML = '';
+            members.forEach(m => {
+                const div = document.createElement('div');
+                div.className = 'mcard' + (m.isMain ? ' main' : '');
+                div.innerHTML = `
+      <div style="display:flex;align-items:center;flex:1;">
+        <div class="m-ic"><div class="g">${genderIcon(m.gender)}</div><div class="r">${relationIcon(m.relation)}</div></div>
+        <div class="m-info">
+          <div class="m-name">${m.name}</div>
+          <div class="m-rel">${m.isMain ? 'मुख्य उपयोगकर्ता / Main User' : m.relation}</div>
+        </div>
+      </div>
+      <div class="btns-row">
+        <button class="mini-btn" onclick='showQR("${m.id}")'><span>📱</span>QR</button>
+        <button class="mini-btn info" onclick='openProfile("${m.id}")'><span>📂</span>INFO</button>
+      </div>`;
+                list.appendChild(div);
+            });
+        }
+
+        function genderIcon(g) { return g === 'male' ? '👨' : (g === 'female' ? '👩' : '👤'); }
+        function relationIcon(r) { const map = { self: '🏠', spouse: '💑', son: '👦', daughter: '👧', father: '👨', mother: '👩', brother: '👨‍🦱', sister: '👩‍🦱', other: '👤' }; return map[r] || '👤'; }
+
+        /******************** Add Member Modal ********************/
+        function openAddMember() { selectedRelation = ''; buildRelationButtons(); document.getElementById('memberName').value = ''; document.getElementById('memberGender').value = 'male'; document.getElementById('addModal').style.display = 'flex'; }
+        function closeAddMember() { document.getElementById('addModal').style.display = 'none'; }
+        function buildRelationButtons() {
+            const wrap = document.getElementById('relationButtons');
+            wrap.innerHTML = '';
+            RELATIONS.forEach(rel => {
+                const b = document.createElement('div');
+                b.className = 'rel-btn' + (selectedRelation === rel.key ? ' active' : '');
+                b.textContent = `${rel.icon} ${rel.label}`;
+                b.onclick = () => { selectedRelation = rel.key; buildRelationButtons(); };
+                wrap.appendChild(b);
+            });
+        }
+        function saveMember() {
+            const name = document.getElementById('memberName').value.trim();
+            const gender = document.getElementById('memberGender').value;
+            if (!name) { alert('Name required'); return; }
+            if (!selectedRelation) { alert('Relation required'); return; }
+            const member = { id: uuid(), name, gender, relation: selectedRelation, isMain: false, qr: generateQRPayload({ id: uuid() }) };
+            members.push(member); saveMembers(); ensureProfile(member); closeAddMember(); renderMembers(); alert(`${member.name} added!`);
+        }
+
+        /******************** QR Display ********************/
+        function showQR(id) { const member = members.find(m => m.id === id); if (!member) return; currentQRMember = member; document.getElementById('qrMemberName').textContent = member.name; generateBrowserQR(member.qr); document.getElementById('qrFull').style.display = 'flex'; }
+        function closeQR() { currentQRMember = null; document.getElementById('qrFull').style.display = 'none'; }
+        function openProfileFromQR() { if (currentQRMember) { openProfile(currentQRMember.id); } }
+
+        /******************** Profile ********************/
+        function openProfile(id) {
+            const member = members.find(m => m.id === id); if (!member) return; currentProfileMember = member; const profile = loadProfile(member); const body = document.getElementById('profileBody'); body.innerHTML = `
+  <div class="p-name">${profile.name}</div>
+  <div class="p-meta">Member ID: ${profile.memberId}</div>
+  <div class="p-meta">Relation: ${member.relation}</div>
+  <div class="p-meta">QR: <code style='font-size:10px;'>${member.qr}</code></div>
+  <div class="hist-title">Medical History</div>
+  ${profile.history.length ? profile.history.map(r => `<div>${r.date} - ${r.type}</div>`).join('') : `<div class='empty'>No records yet. (history: [])</div>`}
+`; document.getElementById('profileScreen').style.display = 'flex';
+        }
+        function closeProfile() { currentProfileMember = null; document.getElementById('profileScreen').style.display = 'none'; }
+
+        /******************** Scanner Mock ********************/
+        function openScanner() { document.getElementById('scannerScreen').style.display = 'flex'; }
+        function closeScanner() { document.getElementById('scannerScreen').style.display = 'none'; }
+        function mockScan() {
+            if (members.length > 0) { // simulate scanning first member
+                alert('Mock scan success! Opening first member profile.');
+                closeScanner(); openProfile(members[0].id);
+            }
+            else { alert('No members to open'); }
+        }
+
+        /******************** Simple QR Generation (no external lib) ********************/
+        /* Minimal placeholder: We render the payload as blocks to simulate QR visually (not scannable in real life). For a real QR, include a CDN for qrcode.js. */
+        function generateBrowserQR(text) {
+            const box = document.getElementById('qrCanvas');
+            box.innerHTML = '';
+            const pseudo = pseudoBinary(text);
+            const size = Math.ceil(Math.sqrt(pseudo.length));
+            const dim = 6; // pixel size
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = size * dim;
+            const ctx = canvas.getContext('2d');
+            for (let i = 0; i < size * size; i++) {
+                const bit = pseudo[i] || 0;
+                const x = (i % size) * dim; const y = Math.floor(i / size) * dim;
+                ctx.fillStyle = bit ? '#000' : '#fff';
+                ctx.fillRect(x, y, dim, dim);
+            }
+            ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.strokeRect(0, 0, canvas.width, canvas.height);
+            box.appendChild(canvas);
+            const warn = document.createElement('div');
+            warn.style.cssText = 'margin-top:10px;font-size:10px;text-align:center;color:#c0392b;max-width:180px;';
+            warn.textContent = '(Demo QR – replace with real library for actual scanning)';
+            box.appendChild(warn);
+        }
+        function pseudoBinary(str) { // deterministic pseudo-bit pattern
+            const arr = []; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); for (let b = 0; b < 8; b++) { arr.push((c >> b) & 1); } } return arr;
+        }
+
+        /******************** Helpers ********************/
+        function alertFeature(f) { alert(`🎉 ${f} is now available!`); }
+
+        /******************** Init ********************/
+        loadMembers(); members.forEach(ensureProfile); renderMembers();
+    </script>
+</body>
+
+</html>
